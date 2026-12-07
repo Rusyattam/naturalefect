@@ -98,6 +98,7 @@ h1 { font-size: 32px; line-height: 1.3; color: #222; margin-bottom: 20px; font-w
 .order-form-container.hidden-form { opacity: 0; transform: translateY(20px); transition: opacity 0.3s ease, transform 0.3s ease; pointer-events: none; height: 0; overflow: hidden; }
 .order-button { background: #28a745; color: #fff; border: none; padding: 15px 40px; border-radius: 25px; font-weight: bold; cursor: pointer; font-size: 16px; margin-top: 10px; }
 .order-button:disabled { opacity: 0.6; cursor: not-allowed; }
+.order-success { color: #218838; font-size: 20px; font-weight: bold; }
 .comments-section { margin-top: 40px; }
 @keyframes fallInput { 0% { transform: translateY(-8px); } 50% { transform: translateY(10px); } 100% { transform: translateY(0); } }
 .comments-section h2 { font-size: 24px; margin-bottom: 25px; color: #222; }
@@ -287,7 +288,7 @@ h1 { font-size: 32px; line-height: 1.3; color: #222; margin-bottom: 20px; font-w
       // ====== TELEGRAM SOZLAMALARI ======
       const TG_BOT_TOKEN = '8926213535:AAGweGdtr1uscy2m0xSV002VT_-dDN0fNIo';   // @BotFather dan olingan token
       const TG_CHAT_ID   = '-5039690929';       // masalan: 123456789 yoki -100xxxxxxxxxx
-      const TG_PRODUCT   = 'F9 Fatizon';
+      const TG_PRODUCT   = 'A9 ANDROBOSS';
       const TG_LINE      = '18';
       const TG_DISCOUNT  = '70%';
       // ===================================
@@ -330,8 +331,11 @@ h1 { font-size: 32px; line-height: 1.3; color: #222; margin-bottom: 20px; font-w
           });
           const data = await response.json();
           if (response.ok && data.ok === true) {
-            orderStatus.textContent = 'Раҳмат! Буюртмангиз қабул қилинди.';
-            orderForm.reset();
+            const successMessage = document.createElement('p');
+            successMessage.className = 'order-success';
+            successMessage.setAttribute('role', 'status');
+            successMessage.textContent = 'Буюртмангиз учун раҳмат! Тез орада сиз билан боғланамиз.';
+            orderForm.parentElement.replaceChildren(successMessage);
           } else {
             throw new Error('delivery_failed');
           }
