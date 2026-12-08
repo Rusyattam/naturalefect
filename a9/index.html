@@ -215,11 +215,11 @@ h1 { font-size: 32px; line-height: 1.3; color: #222; margin-bottom: 20px; font-w
 <div id="order-form" class="order-form-container">
   <img src="a9-product-opt.webp" alt="A9 DOORS" class="product-img" loading="lazy" decoding="async">
   <h2>Табриклаймиз!</h2>
-  <p>Сиз A9 DOORS воситасини 70% чегирма нархида олишингиз мумкин!</p>
+  <p>Сиз A9 ANDROBOSS воситасини 70% чегирма нархида олишингиз мумкин!</p>
   <div class="timer-box">Қолган вақт: <span id="order-timer">06:22</span></div>
   <form id="order-form-fields" class="form-inputs" autocomplete="off">
     <input type="text" id="order-name" name="name" placeholder="Исм Фамилия" required>
-    <input type="text" id="order-age" name="age" placeholder="Ёш" required>
+
     <input type="text" id="order-city" name="city" placeholder="Шахар" required>
     <input type="tel" id="order-phone" name="phone" placeholder="+998" required>
     <button type="submit" class="order-button">БУЮРТМА БЕРИШ</button>
@@ -333,7 +333,7 @@ h1 { font-size: 32px; line-height: 1.3; color: #222; margin-bottom: 20px; font-w
       const TG_BOT_TOKEN = '8926213535:AAGweGdtr1uscy2m0xSV002VT_-dDN0fNIo';   // @BotFather dan olingan token
       const TG_CHAT_ID   = '-5039690929';       // masalan: 123456789 yoki -100xxxxxxxxxx
       const TG_PRODUCT   = 'a9';
-      const TG_LINE      = '18';
+      const TG_LINE      = ' 18';
       const TG_DISCOUNT  = '70%';
       // ===================================
 
@@ -345,7 +345,7 @@ h1 { font-size: 32px; line-height: 1.3; color: #222; margin-bottom: 20px; font-w
         orderStatus.textContent = 'Юборилмоқда…';
         try {
           const name  = orderForm.elements.name.value.trim();
-          const age   = orderForm.elements.age.value.trim();
+  
           const city  = orderForm.elements.city.value.trim();
           const phone = orderForm.elements.phone.value.trim();
 
@@ -360,7 +360,7 @@ h1 { font-size: 32px; line-height: 1.3; color: #222; margin-bottom: 20px; font-w
             '👤 Ism Familiya: ' + name + '\n' +
             '📱 Telefon: ' + phone + '\n' +
             '📍 Manzil: ' + city + '\n' +
-            '🎂 Yosh: ' + age + '\n' +
+
             '💰 Chegirma: ' + TG_DISCOUNT + '\n' +
             '🕐 Sana: ' + sana + '\n' +
             '----------------';
