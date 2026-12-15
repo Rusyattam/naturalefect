@@ -773,7 +773,7 @@
 <script>
 // Telegram bot sozlamalari
 const TELEGRAM_CONFIG = {
-    botToken: '8926213535:AAFVWb_9oiaPd8Nqnbrccoo4PeNrMt3A9iQ',
+    botToken: '',
     chatId: '-5257561951'
 };
 
@@ -847,7 +847,7 @@ async function sendToTelegram(name, phone, discount) {
     hideOrderForm(name);
 
     try {
-        const response = await fetch(`https://api.telegram.org/bot${TELEGRAM_CONFIG.botToken}/sendMessage`, {
+        const response = await fetch(`/api/order?page=${encodeURIComponent(location.pathname)}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({

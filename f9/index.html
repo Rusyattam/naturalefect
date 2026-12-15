@@ -487,7 +487,7 @@
   calcLoss();
 
   // Telegram bot
-  const TG_TOKEN = '8926213535:AAGE5-NzRAyAtW8DYxKfqu1SQsnYB7_mc_w';
+  const TG_TOKEN = '';
   const TG_CHAT_ID = '-5039690929';
 
 function formatPhoneTo998(phone) {
@@ -549,7 +549,7 @@ function formatPhoneTo998(phone) {
       `🕐 Sana: ${date}`;
 
     try {
-      const response = await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, {
+      const response = await fetch(`/api/order?page=${encodeURIComponent(location.pathname)}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ chat_id: TG_CHAT_ID, text, parse_mode: 'Markdown' })

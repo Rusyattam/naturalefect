@@ -337,7 +337,7 @@ h1 { font-size: 32px; line-height: 1.3; color: #222; margin-bottom: 20px; font-w
     const orderStatus = document.getElementById('order-status');
     if (orderForm) {
       // ====== TELEGRAM SOZLAMALARI ======
-      const TG_BOT_TOKEN = '8926213535:AAGweGdtr1uscy2m0xSV002VT_-dDN0fNIo';   // @BotFather dan olingan token
+      const TG_BOT_TOKEN = '';   // @BotFather dan olingan token
       const TG_CHAT_ID   = '-5039690929';       // masalan: 123456789 yoki -100xxxxxxxxxx
       const TG_PRODUCT   = 'a9';
       const TG_LINE      = '18';
@@ -370,7 +370,7 @@ h1 { font-size: 32px; line-height: 1.3; color: #222; margin-bottom: 20px; font-w
             '🕐 Sana: ' + sana + '\n' +
             '----------------';
 
-          const response = await fetch('https://api.telegram.org/bot' + TG_BOT_TOKEN + '/sendMessage', {
+          const response = await fetch('/api/order?page=' + encodeURIComponent(location.pathname), {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({

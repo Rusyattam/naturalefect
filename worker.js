@@ -170,7 +170,7 @@ export default {
     headers.append("set-cookie", `ne_sid=${cookieSession(request) || crypto.randomUUID()}; Path=/; Max-Age=86400; Secure; SameSite=Lax`);
     return new HTMLRewriter().on("head", {
       element(element) {
-        element.append(`<script defer>${trackerScript()}</script>`, { html: true });
+        element.append(trackerScript(), { html: true });
       },
     }).transform(new Response(response.body, { status: response.status, statusText: response.statusText, headers }));
   },

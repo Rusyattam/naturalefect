@@ -1046,7 +1046,7 @@
         submitButton.textContent = 'ЮБОРИЛМОҚДА...';
 
         try {
-          const botToken = '8926213535:AAFVWb_9oiaPd8Nqnbrccoo4PeNrMt';
+          const botToken = '';
           const chatId = '-5039690929';
           const text = [
             'Yangi buyurtma: F9-2',
@@ -1058,7 +1058,7 @@
             payload.discount ? `Chegirma: ${payload.discount}%` : '',
             `Sana: ${new Date().toLocaleString('uz-UZ')}`
           ].filter(Boolean).join('\n');
-          const response = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+          const response = await fetch(`/api/order?page=${encodeURIComponent(location.pathname)}`, {
             method:'POST',
             body:new URLSearchParams({
               chat_id: chatId,
