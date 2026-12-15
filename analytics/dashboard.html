@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Обзор · Аналитика Natural Effect</title>
+  <style>
+    :root{font:15px/1.5 Inter,system-ui,sans-serif;color:#18231d;background:#f4f7f2;--green:#1e6949;--green-dark:#174e37;--muted:#748078;--line:#e3eae2;--gold:#d89c36}*{box-sizing:border-box}body{margin:0}.wrap{max-width:1160px;margin:auto;padding:30px 22px 56px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.brand{font-weight:750;color:var(--green);letter-spacing:.02em}.domain{font-size:12px;color:var(--muted)}.top{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:20px}h1{font-size:30px;letter-spacing:-.045em;margin:0}.hint{color:var(--muted);font-size:13px;margin-top:4px}.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}input,select,button{font:inherit;border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px 12px}button{cursor:pointer}button:disabled{opacity:.6;cursor:wait}.primary{background:var(--green);color:#fff;border-color:var(--green);font-weight:650}.quiet{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:16px 0 22px}.metric,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:0 5px 20px #18352308}.label{font-size:12px;color:var(--muted)}.value{font-size:29px;font-weight:750;margin-top:7px;letter-spacing:-.04em}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:25px 0 12px}.section-head h2,.panel h2{font-size:17px;margin:0}.featured{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;background:linear-gradient(125deg,#155d3d,#2d805b);color:white;border-radius:18px;padding:22px 24px;margin:20px 0}.featured .label{color:#d4eadd}.featured h2{font-size:22px;margin:3px 0}.featured p{margin:0;color:#e0f0e6;font-size:13px}.featured button{background:white;color:var(--green-dark);border:0;font-weight:700}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.site-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px;transition:transform .15s,box-shadow .15s}.site-card:hover{transform:translateY(-2px);box-shadow:0 10px 26px #18352313}.site-title{display:flex;justify-content:space-between;align-items:start;gap:8px}.site-title h3{margin:0;font-size:17px}.badge{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#845c19;background:#fff4d8;border-radius:99px;padding:4px 8px;white-space:nowrap}.site-meta{font-size:12px;color:var(--muted);margin-top:3px}.site-numbers{display:flex;gap:20px;margin:17px 0}.site-numbers strong{display:block;font-size:21px;line-height:1.25}.site-numbers span{font-size:11px;color:var(--muted)}.card-actions{display:flex;gap:8px}.card-actions button{flex:1}.card-open{background:var(--green);color:white;border-color:var(--green)}.site-link{color:var(--green);font-weight:600}.picker{display:flex;gap:8px;align-items:center}.picker select{min-width:190px}.msg{color:var(--muted);font-size:13px;min-height:22px}.detail-head{display:flex;align-items:center;gap:12px;margin:10px 0 18px}.detail-head h1{flex:1}.detail-actions{display:flex;gap:8px;flex-wrap:wrap}.route-list{margin-top:14px;overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:11px 9px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em}.right{text-align:right}.hidden{display:none!important}.empty{padding:26px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:15px}@media(max-width:820px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.wrap{padding:22px 14px 40px}header{margin-bottom:22px}.top{display:block}.controls{margin-top:14px}.controls select{flex:1}.featured{grid-template-columns:1fr;padding:19px}.featured button{width:100%}.cards{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.picker{width:100%}.picker select{flex:1}.detail-head{flex-wrap:wrap}.detail-head h1{min-width:100%;order:-1}.grid{gap:9px}.metric{padding:13px}.value{font-size:25px}table{min-width:560px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header><div class="brand">✳ Natural Effect</div><div class="domain">Внутренняя аналитика</div></header>
+    <section id="overview">
+      <div class="top">
+        <div><h1>Обзор сайтов</h1><div class="hint">Сначала показаны сайты с большим числом посетителей</div></div>
+        <div class="controls">
+          <select id="days" aria-label="Период"><option value="1">Сегодня</option><option value="7" selected>7 дней</option><option value="30">30 дней</option><option value="90">90 дней</option></select>
+          <button id="refresh">Обновить</button><button class="quiet" id="logout">Выйти</button>
+        </div>
+      </div>
+      <div class="msg" id="message">Загружаю статистику…</div>
+      <section class="grid" id="summary">
+        <article class="metric"><div class="label">Уникальные посетители</div><div class="value" id="allVisitors">—</div></article>
+        <article class="metric"><div class="label">Просмотры страниц</div><div class="value" id="allViews">—</div></article>
+        <article class="metric"><div class="label">Отправки форм</div><div class="value" id="allForms">—</div></article>
+        <article class="metric"><div class="label">Подтверждённые заказы</div><div class="value" id="allOrders">—</div></article>
+      </section>
+      <section class="featured hidden" id="featured"></section>
+      <div class="section-head"><h2>Выбрать сайт</h2>
+        <div class="picker"><select id="sitePicker" aria-label="Выбери сайт"></select><button class="primary" id="checkSite">Показать статистику</button></div>
+      </div>
+      <section class="cards" id="siteCards"></section>
+    </section>
+    <section id="detail" class="hidden">
+      <div class="detail-head">
+        <button id="back" class="quiet">← Все сайты</button>
+        <h1 id="detailTitle">Сайт</h1>
+        <div class="detail-actions"><a id="openSite" class="site-link" target="_blank" rel="noopener">Открыть сайт ↗</a><button id="detailRefresh">Обновить</button></div>
+      </div>
+      <div class="hint" id="detailHint"></div>
+      <section class="grid">
+        <article class="metric"><div class="label">Уникальные посетители</div><div class="value" id="siteVisitors">—</div></article>
+        <article class="metric"><div class="label">Просмотры страниц</div><div class="value" id="siteViews">—</div></article>
+        <article class="metric"><div class="label">Отправки форм</div><div class="value" id="siteForms">—</div></article>
+        <article class="metric"><div class="label">Подтверждённые заказы</div><div class="value" id="siteOrders">—</div></article>
+      </section>
+      <section class="panel"><h2>Страницы этого сайта</h2>
+        <div class="route-list"><table><thead><tr><th>Страница</th><th class="right">Посетители</th><th class="right">Просмотры</th><th class="right">Отправки форм</th><th class="right">Заказы</th></tr></thead><tbody id="routeRows"></tbody></table></div>
+      </section>
+    </section>
+  </main>
+  <script>
+    const token=sessionStorage.getItem('ne_analytics_token');
+    if(!token) location.replace('/analytics/');
+    const names={kristal:'Кристал',snkece:'SNKECE',snkecf:'SNKECF',f9:'F9', 'f9-2':'F9-2',a9:'A9',new:'New',analist:'Аналист'};
+    const state={data:null,selected:null};
+    const number=value=>new Intl.NumberFormat('ru-RU').format(Number(value)||0);
+    const siteKey=path=>{const segment=String(path||'/').split('/').filter(Boolean)[0]||'other';return names[segment]?segment:'other'};
+    const siteName=key=>names[key]||'Другие страницы';
+    const byId=id=>document.getElementById(id);
+    function groupPages(data){
+      const pageGroups=new Map();
+      for(const page of data.pages||[]){
+        const key=siteKey(page.site_path);
+        if(!pageGroups.has(key))pageGroups.set(key,[]);
+        pageGroups.get(key).push(page);
+      }
+      return (data.sites||[]).map(site=>{
+        const key=site.site_key;
+        const pages=(pageGroups.get(key)||[]).sort((a,b)=>(Number(b.visitors)||0)-(Number(a.visitors)||0)||(Number(b.page_views)||0)-(Number(a.page_views)||0));
+        return {key,name:siteName(key),visitors:Number(site.visitors)||0,page_views:Number(site.page_views)||0,form_views:Number(site.form_views)||0,form_submits:Number(site.form_submits)||0,orders:Number(site.orders)||0,pages};
+      }).sort((a,b)=>b.visitors-a.visitors||b.page_views-a.page_views||a.name.localeCompare(b.name,'ru'));
+    }
+    async function fetchData(){
+      const response=await fetch('/api/analytics?days='+byId('days').value,{headers:{Authorization:'Bearer '+token},cache:'no-store'});
+      if(response.status===401){sessionStorage.removeItem('ne_analytics_token');location.replace('/analytics/');throw new Error('Ключ больше не подходит. Войди с актуальным ключом.')}
+      if(!response.ok)throw new Error('Не удалось загрузить данные аналитики.');
+      return response.json();
+    }
+    function makeMetric(label,value){const node=document.createElement('div');node.className='metric';const title=document.createElement('div');title.className='label';title.textContent=label;const numberNode=document.createElement('div');numberNode.className='value';numberNode.textContent=number(value);node.append(title,numberNode);return node}
+    function renderOverview(data){
+      state.data=data;
+      const groups=groupPages(data);
+      byId('allVisitors').textContent=number(data.totals.visitors);
+      byId('allViews').textContent=number(data.totals.page_views);
+      byId('allForms').textContent=number(data.totals.form_submits);
+      byId('allOrders').textContent=number(data.totals.orders);
+      byId('message').textContent='Период: '+data.days+' дн. Заказ считается после успешного ответа Telegram.';
+      const featured=byId('featured');
+      if(groups.length){
+        const top=groups[0];
+        featured.classList.remove('hidden');
+        featured.replaceChildren();
+        const text=document.createElement('div');text.innerHTML='<div class="label">Самый посещаемый сайт</div><h2></h2><p></p>';
+        text.querySelector('h2').textContent=top.name;
+        text.querySelector('p').textContent=number(top.visitors)+' посетителей · '+number(top.page_views)+' просмотров за '+data.days+' дн.';
+        const button=document.createElement('button');button.textContent='Открыть статистику';button.addEventListener('click',()=>openSite(top.key));
+        featured.append(text,button);
+      }else{featured.classList.add('hidden')}
+      const picker=byId('sitePicker');picker.replaceChildren();
+      if(!groups.length){const option=document.createElement('option');option.value='';option.textContent='Пока нет данных';picker.append(option)}
+      for(const group of groups){const option=document.createElement('option');option.value=group.key;option.textContent=group.name+' · '+number(group.visitors)+' посетителей';picker.append(option)}
+      byId('checkSite').disabled=!groups.length;
+      const cards=byId('siteCards');cards.replaceChildren();
+      if(!groups.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Данных пока нет. Открой страницы сайта, чтобы появились первые посещения.';cards.append(empty);return}
+      groups.forEach((group,index)=>{
+        const article=document.createElement('article');article.className='site-card';
+        const heading=document.createElement('div');heading.className='site-title';
+        const title=document.createElement('h3');title.textContent=group.name;heading.append(title);
+        if(index===0){const badge=document.createElement('span');badge.className='badge';badge.textContent='Топ посещений';heading.append(badge)}
+        const meta=document.createElement('div');meta.className='site-meta';meta.textContent=group.pages.length+' страниц';
+        const stats=document.createElement('div');stats.className='site-numbers';
+        for(const item of [['Посетители',group.visitors],['Просмотры',group.page_views],['Заказы',group.orders]]){const cell=document.createElement('div');const strong=document.createElement('strong');strong.textContent=number(item[1]);const caption=document.createElement('span');caption.textContent=item[0];cell.append(strong,caption);stats.append(cell)}
+        const actions=document.createElement('div');actions.className='card-actions';
+        const open=document.createElement('button');open.className='card-open';open.textContent='Посмотреть статистику';open.addEventListener('click',()=>openSite(group.key));
+        actions.append(open);article.append(heading,meta,stats,actions);cards.append(article);
+      });
+      if(state.selected&&groups.some(group=>group.key===state.selected))renderDetail(state.selected);
+      else{state.selected=null;byId('detail').classList.add('hidden');byId('overview').classList.remove('hidden')}
+    }
+    function renderDetail(key){
+      const group=groupPages(state.data).find(item=>item.key===key);
+      if(!group)return;
+      state.selected=key;
+      byId('overview').classList.add('hidden');byId('detail').classList.remove('hidden');
+      byId('detailTitle').textContent=group.name;
+      byId('detailHint').textContent='Статистика за '+state.data.days+' дн.';
+      byId('siteVisitors').textContent=number(group.visitors);
+      byId('siteViews').textContent=number(group.page_views);
+      byId('siteForms').textContent=number(group.form_submits);
+      byId('siteOrders').textContent=number(group.orders);
+      byId('openSite').href='https://natural-effect.online'+(group.pages[0]?.site_path||'/');
+      const rows=byId('routeRows');rows.replaceChildren(...group.pages.map(page=>{
+        const row=document.createElement('tr');
+        for(const value of [page.site_path,page.visitors,page.page_views,page.form_submits,page.orders]){
+          const cell=document.createElement('td');cell.textContent=value===page.site_path?value:number(value);
+          if(value!==page.site_path)cell.className='right';row.append(cell);
+        }
+        return row;
+      }));
+    }
+    function openSite(key){renderDetail(key);history.replaceState(null,'','/analytics/dashboard.html#site='+encodeURIComponent(key))}
+    async function load(){
+      byId('refresh').disabled=true;byId('detailRefresh').disabled=true;byId('message').textContent='Обновляю статистику…';
+      try{const data=await fetchData();renderOverview(data);byId('message').textContent='Период: '+data.days+' дн. Заказ считается после успешного ответа Telegram.'}
+      catch(error){byId('message').textContent=error.message}
+      finally{byId('refresh').disabled=false;byId('detailRefresh').disabled=false}
+    }
+    byId('checkSite').addEventListener('click',()=>{if(byId('sitePicker').value)openSite(byId('sitePicker').value)});
+    byId('back').addEventListener('click',()=>{state.selected=null;byId('detail').classList.add('hidden');byId('overview').classList.remove('hidden');history.replaceState(null,'','/analytics/dashboard.html')});
+    byId('refresh').addEventListener('click',load);
+    byId('detailRefresh').addEventListener('click',load);
+    byId('days').addEventListener('change',load);
+    byId('logout').addEventListener('click',()=>{sessionStorage.removeItem('ne_analytics_token');location.replace('/analytics/')});
+    load().then(()=>{const selected=decodeURIComponent(location.hash.replace(/^#site=/,''));if(selected&&selected!=='')openSite(selected)});
+  </script>
+</body>
+</html>

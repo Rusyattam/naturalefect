@@ -132,7 +132,7 @@ async function analytics(request, env) {
   const days = Number.isInteger(rawDays) ? Math.max(1, Math.min(MAX_AGE_DAYS, rawDays)) : 7;
   const since = new Date(Date.now() - days * 86400000).toISOString();
   try {
-    const [totals, pages] = await Promise.all([
+    const [totals, pages, sites] = await Promise.all([
       env.DB.prepare(`SELECT
         COUNT(CASE WHEN event_type='page_view' THEN 1 END) AS page_views,
         COUNT(DISTINCT CASE WHEN event_type='page_view' THEN session_id END) AS visitors,
@@ -143,10 +143,20 @@ async function analytics(request, env) {
       env.DB.prepare(`SELECT site_path,
         COUNT(CASE WHEN event_type='page_view' THEN 1 END) AS page_views,
         COUNT(DISTINCT CASE WHEN event_type='page_view' THEN session_id END) AS visitors,
+        COUNT(CASE WHEN event_type='form_view' THEN 1 END) AS form_views,
+        COUNT(CASE WHEN event_type='form_submit' THEN 1 END) AS form_submits,
         COUNT(CASE WHEN event_type='order_confirmed' THEN 1 END) AS orders
         FROM analytics_events WHERE created_at >= ? GROUP BY site_path ORDER BY page_views DESC LIMIT 25`).bind(since).all(),
+      env.DB.prepare(`SELECT
+        CASE WHEN site_path='/' THEN 'other' ELSE substr(site_path, 2, instr(substr(site_path, 2) || '/', '/') - 1) END AS site_key,
+        COUNT(CASE WHEN event_type='page_view' THEN 1 END) AS page_views,
+        COUNT(DISTINCT CASE WHEN event_type='page_view' THEN session_id END) AS visitors,
+        COUNT(CASE WHEN event_type='form_view' THEN 1 END) AS form_views,
+        COUNT(CASE WHEN event_type='form_submit' THEN 1 END) AS form_submits,
+        COUNT(CASE WHEN event_type='order_confirmed' THEN 1 END) AS orders
+        FROM analytics_events WHERE created_at >= ? GROUP BY site_key ORDER BY visitors DESC, page_views DESC LIMIT 25`).bind(since).all(),
     ]);
-    return json({ ok: true, days, totals, pages: pages.results || [] });
+    return json({ ok: true, days, totals, pages: pages.results || [], sites: sites.results || [] });
   } catch {
     return json({ ok: false, error: "storage_error" }, 503);
   }
