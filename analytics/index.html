@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Аналитика · Natural Effect</title>
+  <style>
+    :root{font:15px/1.5 Inter,system-ui,sans-serif;color:#18231d;background:#f4f7f2;--green:#1e6949;--muted:#748078;--line:#e3eae2}*{box-sizing:border-box}body{margin:0}.wrap{max-width:1100px;margin:auto;padding:34px 22px 56px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.brand{font-weight:700;color:var(--green);letter-spacing:.02em}.domain{font-size:12px;color:var(--muted)}h1{font-size:28px;letter-spacing:-.04em;margin:0}.hint{color:var(--muted);font-size:13px;margin-top:4px}.top{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:18px}.controls{display:flex;gap:8px;flex-wrap:wrap}input,select,button{font:inherit;border:1px solid var(--line);border-radius:9px;background:#fff;padding:9px 11px}button{cursor:pointer}button.primary{background:var(--green);color:white;border-color:var(--green)}.auth{display:flex;gap:8px;margin-bottom:14px;max-width:560px}.auth input{flex:1}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:16px 0}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:0 5px 20px #18352308}.label{font-size:12px;color:var(--muted)}.value{font-size:28px;font-weight:700;margin-top:9px;letter-spacing:-.04em}.section{margin-top:14px}.section h2{font-size:15px;margin:0 0 12px}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:11px 9px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em}.msg{color:var(--muted);font-size:13px;min-height:22px}.hidden{display:none}.right{text-align:right}@media(max-width:700px){.top{display:block}.controls{margin-top:12px}.grid{grid-template-columns:repeat(2,1fr)}header{align-items:start}.wrap{padding:23px 14px}.auth{flex-wrap:wrap}.auth input{min-width:100%}table{min-width:540px}.tablewrap{overflow:auto}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header><div class="brand">✳ Natural Effect</div><div class="domain">Внутренняя аналитика</div></header>
+    <section class="top"><div><h1>Аналитика сайтов</h1><div class="hint">Посещения, заявки и заказы, подтверждённые Telegram</div></div><div class="controls"><select id="days"><option value="1">Сегодня</option><option value="7" selected>7 дней</option><option value="30">30 дней</option><option value="90">90 дней</option></select><button id="refresh">Обновить</button></div></section>
+    <form class="auth" id="auth"><input id="key" type="password" autocomplete="off" placeholder="Ключ панели из Cloudflare" required><button class="primary">Показать данные</button></form>
+    <div class="msg" id="message">Для просмотра введи ключ аналитики из настроек Cloudflare.</div>
+    <section class="grid hidden" id="summary">
+      <article class="card"><div class="label">Уникальные посетители</div><div class="value" id="visitors">—</div></article>
+      <article class="card"><div class="label">Просмотры страниц</div><div class="value" id="views">—</div></article>
+      <article class="card"><div class="label">Отправки форм</div><div class="value" id="submits">—</div></article>
+      <article class="card"><div class="label">Подтверждённые заказы</div><div class="value" id="orders">—</div></article>
+    </section>
+    <section class="card section hidden" id="pages"><h2>Сайты и страницы</h2><div class="tablewrap"><table><thead><tr><th>Страница</th><th class="right">Посетители</th><th class="right">Просмотры</th><th class="right">Заказы</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+  </main>
+  <script>
+    const keyField=document.querySelector('#key'),form=document.querySelector('#auth'),message=document.querySelector('#message');let key='';
+    async function load(){if(!key)return;message.textContent='Загружаю…';try{const r=await fetch('/api/analytics?days='+document.querySelector('#days').value,{headers:{Authorization:'Bearer '+key},cache:'no-store'});if(r.status===401)throw Error('Ключ не подошёл. Проверь секрет ANALYTICS_ADMIN_TOKEN в Cloudflare.');if(!r.ok)throw Error('Панель ещё не подключена к D1 или произошла ошибка.');const d=await r.json();document.querySelector('#visitors').textContent=d.totals.visitors??0;document.querySelector('#views').textContent=d.totals.page_views??0;document.querySelector('#submits').textContent=d.totals.form_submits??0;document.querySelector('#orders').textContent=d.totals.orders??0;document.querySelector('#rows').replaceChildren(...d.pages.map(p=>{const tr=document.createElement('tr');for(const value of [p.site_path,p.visitors,p.page_views,p.orders]){const td=document.createElement('td');td.textContent=value; if(value!==p.site_path)td.className='right';tr.append(td)}return tr}));document.querySelector('#summary').classList.remove('hidden');document.querySelector('#pages').classList.remove('hidden');message.textContent='Данные за '+d.days+' дн. Заказ учитывается только после успешного ответа Telegram.'}catch(e){document.querySelector('#summary').classList.add('hidden');document.querySelector('#pages').classList.add('hidden');message.textContent=e.message}}
+    form.addEventListener('submit',e=>{e.preventDefault();key=keyField.value.trim();load()});document.querySelector('#refresh').addEventListener('click',load);document.querySelector('#days').addEventListener('change',load);
+  </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "naturalefect",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "naturalefect-analytics",
+      "database_id": "d77c69ef-1f29-4413-b5a4-de8594faee2c",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

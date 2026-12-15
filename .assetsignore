@@ -1,0 +1,6 @@
+worker.js
+wrangler.jsonc
+migrations/
+scripts/
+ANALYTICS_SETUP_RU.md
+.assetsignore
