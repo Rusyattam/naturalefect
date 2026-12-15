@@ -4,3 +4,6 @@ migrations/
 scripts/
 ANALYTICS_SETUP_RU.md
 .assetsignore
+.git/
+.wrangler/
+node_modules/
